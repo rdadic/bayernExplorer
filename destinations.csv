@@ -1,0 +1,19 @@
+﻿name,slug,category,address,region,latitude,longitude,description
+Eibsee,eibsee,LAKE,82491 Grainau,ZUGSPITZ,47.4573,10.9735,"Türkisblauer Bergsee am Fuß der Zugspitze, bekannt für seine Inseln und das Alpenpanorama. "
+Herzogstand ,herzogstand,MOUNTAIN,"Herzogstand, Walchensee",TOELZER_LAND,47.613324,11.308692,1.732 Meter hoher Berg mit herrlichem Blick auf Walchensee und Kochelsee. 
+Schloss Neuschwanstein,neuschwanstein,CASTLE,87645 Schwangau,ALLGAEU,47.557500,10.749444,Weltberühmtes Märchenschloss König Ludwigs II. mit Blick auf die Alpen und das Voralpenland. 
+Linderhof,linderhof,CASTLE,82488 Ettal,AMMERGAU,47.570833,10.965000,Königliches Schloss König Ludwigs II. inmitten einer weitläufigen Parkanlage mit kunstvollen Wasserspielen. 
+Partnachklamm,partnachklamm,KLAMM,Garmisch - Partenkirchen,ZUGSPITZ,47.468900,11.117900,"Beeindruckende Gebirgsschlucht mit steilen Felswänden, Wasserfällen und spektakulären Felsformationen. "
+Breitachklamm, breitachklamm,KLAMM,"Tiefenbach, Oberstdorf",ALLGAEU,47.402238,10.228832,Beeindruckende Felsschlucht mit tosenden Wasserfällen und hohen Felswänden.
+Königssee,koenigssee,LAKE,Schönau am Königssee,BERCHTESGADEN,47.591465,12.988477,"Der Königsseeist einer der tiefsten und kältesten Seen Deutschlands. Der fjordähnliche Gebirgssee beeindruckt durch sein klares Wasser, steile Felswände und seine einzigartige Lage im Nationalpark Berchtesgaden."
+Obersee,obersee,LAKE,"Salet, Schönau am Königssee",BERCHTESGADEN,47.519124,12.981108,Idyllischer Bergsee mit Blick auf die umgliegenden Felswände und die Fischunkelalm.
+Archenkanzel,archenkanzel,MOUNTAIN,"Kühroint, Schönau am Königssee",BERCHTESGADEN,47.562070,12.965680,Spektakulärer Aussichstpunkt mit Blick auf den Königssee.
+Schloss Hohenschwangau,hohenschwangau,CASTLE,"Alpseestraße, Schwangau",ALLGAEU,47.555677,10.736260,Historische Schloss und ehemalige Sommerresidenz der bayerischen Königsfamilie.
+Wallberg,wallberg,MOUNTAIN,Rottach-Egern,TEGERNSEE,47.660600,11.770500,Aussichtsberg am Tegernsee mit beeindruckendem Panoramablick auf die Alpen und das bayerische Voralpenland. 
+Kreuzeck ,kreuzeck ,MOUNTAIN,Garmisch - Partenkirchen,ZUGSPITZ,47.445000,11.095000,Aussichtsreicher Berg mit Blick auf das Zugspitzmassiv
+Höllentalklamm,hoellentalklamm,KLAMM,"Hammersbach, Grainau",ZUGSPITZ,47.458700,11.045400,"Alpine Schlucht mit Wasserfällen, Tunneln und schmalen Stegen."
+Chiemsee,chiemsee,LAKE,Prine am Chiemsee,CHIEMGAU,47.870000,12.420000,"Bayerisches Meer mit Herreinsel, Fraueninsel und beeindruckendenm Alpenpanorama. "
+Walchensee,walchensee,LAKE,Walchensee,TOELZER_LAND,47.590000,11.330000,"Türkischlauer Bergsee, umgeben von den Gipfeln der Bayerischen Voralpen."
+Kochelsee,kochelsee,LAKE,Kochel am See,TOELZER_LAND,47.647400,11.346600,Alpenvorlandsee mit Blick auf Herzogstand und Jochberg.
+Tegernsee,tegernsee,LAKE,Tegernsee,TEGERNSEE,47.712000,11.752000,"Idyllischer Bergsee in den Bayerischen Alpen, umgeben von malerischen Orten und beeindruckender Berglandschaft."
+Lechfall ,lechfall,WATERFALL,Füssen,ALLGAEU,47.561806,10.694806,"Beeindruckender Wasserfall bei Füssen, an dem der Lech über fünf Stufen in die Tiefe stürzt."

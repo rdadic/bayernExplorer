@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Bayern Karte | Bayern Explorer</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+
+<style>
+    .back-link {
+        display: inline-block;
+        color: #1f12ce;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
+
+    .back-link:hover {
+        color: #1e4edf;
+    }
+
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7f3;
+        color: #26352b;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #dce4e0, #0457d3);
+        color: white;
+        padding: 45px 20px;
+        text-align: center;
+    }
+
+    .header h1 {
+        margin: 0 0 12px;
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    .header p {
+        margin: 0;
+        font-size: 16px;
+        color: #e2eee3;
+    }
+
+    .map-section {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    .map-section h2 {
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    .map-section p {
+        color: #68756b;
+        margin-bottom: 20px;
+    }
+
+    #map {
+        height: 600px;
+        width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        border: 1px solid #dce5dc;
+    }
+
+    @media (max-width: 600px) {
+        .header h1 {
+            font-size: 26px;
+        }
+
+        #map {
+            height: 500px;
+        }
+    }
+</style>
+ 
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Bayern Explorer</h1>
+        <p>Entdecke die schönsten Ausflugsziele in Bayern</p>
+        
+    </header>
+
+    <main class="map-section">
+        <h2>Ausflugsziele auf der Karte</h2>
+        <p>Klicke auf einen Marker, um mehr über das jeweilige Ziel zu erfahren.</p>
+        <span></span>
+        <a href="/" class="back-link">← Zurück zur Homepage</a>
+        <div id="map"></div>
+    
+    
+    </main>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const map = L.map('map').setView([48.1, 11.5], 7);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; OpenStreetMapContributors'})
+    .addTo(map);
+
+    const destinations = [
+        {% for destination in destinations %}
+        {
+            name:"{{ destination.name|escapejs }}",
+            latitude:{{ destination.latitude }},
+            longitude:{{destination.longitude}},
+            slug:"{{destination.slug|escapejs}}"
+        },
+        {% endfor %}
+    ];
+
+    destinations.forEach(destination => {
+        L.marker([
+            destination.latitude, 
+            destination.longitude
+        ])
+        .addTo(map)
+        .bindPopup(
+            `<a href="/destinations/${encodeURIComponent(destination.slug)}/">
+                ${destination.name}
+            </a>`
+        );
+    });
+
+</script>
+
+</body>

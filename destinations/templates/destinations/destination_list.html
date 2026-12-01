@@ -1,0 +1,379 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bayern Explorer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+        }
+
+        .navbar {
+            background: rgba(15, 35, 50, 0.75);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 18px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #8ed1ff !important;
+        }
+
+        .hero {
+            min-height: 680px;
+            background:linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+                url("{% static 'destinations/images/neuschwanstein.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;  
+        }
+
+        .hero-content {
+            max-width: 750px;
+            padding-top: 65px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 75px);
+            font-weight: bold;
+        } 
+
+        .hero p {
+            font-size: 22px;
+        }
+
+        .explore-btn {
+            background:#1689e8;
+            color: white;
+            border: none; 
+            border-radius: 30px;
+            padding: 14px 30 px;
+            font-size: 18px;
+            margin-top: 20px;  
+
+        }
+
+        .explore-btn:hover {
+            background: #086bbd;
+            color: white;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            max-width: 600px;
+            margin-top: 15px;
+            display: flex;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none; 
+            flex: 1; 
+            padding: 10px 18px;
+            min-width: 0; 
+        }
+
+        .search-box button {
+            border-radius: 8px;
+            
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #777;
+            text-decoration: none;
+        }
+
+        .clear-search:hover{
+            color: #000;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .category-item {
+            border: 1px solid white; 
+            border-radius: 30px;
+            padding: 10px 20px; 
+            color: white; 
+            text-decoration: none; 
+            background: rgba(255, 255, 255, 0.12)
+        }
+
+        .category-item:hover{
+            background: white;
+            color: #123b32;
+        }
+
+        .destination-section {
+            padding: 55px 0; 
+        }
+
+        .destination-card {
+            border: none;
+            border-radius: 10px; 
+            overflow: hidden; 
+            transition: 0.25s;
+            box-shadow:0 3px 12px rgba(0,0,0,0.07);
+            cursor: pointer;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-6px);
+            background-color:rgba(152, 198, 231, 0.12)
+        }
+
+        .destination-link {
+            display: block;
+            height: 100%;
+            color: inherit; 
+            text-decoration: none;
+        }
+
+        .destination-link:hover{
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            color:inherit;
+        }
+
+        .destination-card .card-img-top {
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover .card-img-top {
+            transform: scale(1.03)
+        }
+
+        .destination-card .card-body {
+            padding: 20px; 
+        }
+
+        .destination-description {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 10;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.6;
+            min-height: 6.4em;
+        }
+
+        .category-label {
+            color: #1689e8;
+            font-weight: bold; 
+            font-size: 13px; 
+        }     
+
+        .region-filter {
+            max-width: 350px;
+            margin-top: 20px;
+            padding-top: 18px;
+        }
+
+        .region-filter label {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .region-filter .form-select {
+            border-radius: 12px;
+            padding: 12px 15px;
+        }
+
+
+    
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-extended-lg navbar-dark fixed-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            Bayern Explorer 🏔️
+        </a>
+        
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainMenu"> <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+            <div class="navbar-nav ms-auto"> 
+                <a class="nav-link" href="/">Startseite</a>
+                <a class="nav-link" href="#destinations">Entdecken</a>
+                <a class="nav-link" href="/map">Karte</a>
+                
+            </div>
+        </div>
+    </div>
+</nav>
+            
+<header class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <p>Willkommen bei</p>
+            <h1>Bayern Explorer</h1>
+            <p>Entdecke die schönsten Ausflugsziele, Seen und Berge in Bayern.</p>
+
+            <a href="#destinations" class="btn explore-btn">Jetzt entdecken</a>
+            <form class="search-box" method="GET" action="">
+            <input
+                type="search"
+                name="query"
+                placeholder="Suche nach Zielen, Regionen..."
+                value="{{ query }}"
+            >
+            
+            <input type = "hidden" name="region" value="{{ selected_region }}">
+            <input type = "hidden" name="category" value="{{ selected_category }}">
+
+            <button class="btn btn-primary" type="submit">Suchen</button>
+            
+            {% if query %}
+                <a href="?region={{ selected_region }}&category={{ selected_category}}#destinations"
+                    class="clear-search">x</a>
+            {% endif %}
+            </form>
+
+
+<form method="GET" action="" class="region-filter mb-4">
+    
+    <input type="hidden" name="query" value ="{{ query }}">
+    <input type="hidden" name="category" value="{{ selected_category }}">
+
+
+    <label for="region" class="form-label fw-bold" style="color:aliceblue">
+        Region auswählen
+    </label>
+
+    <select
+        name="region"
+        id="region"
+        class="form-select"
+        onchange="this.form.submit()"
+    >
+        <option value="">Alle Regionen</option>
+        <option value="ALLGAEU" {% if selected_region == "ALLGAEU" %} 
+        selected{% endif %}>Allgäu</option>
+        <option value="AMMERGAU" {% if selected_region == "AMMERGAU" %}
+        selected{% endif %}>Ammergauer Alpen</option>
+        <option value="RHOEN" {% if selected_region == "RHOEN" %}
+        selected{% endif %}>Bayerische Rhön</option>
+        <option value="BAYERISCHER_WALD" {% if selected_region == "BAYERISCHER_WALD" %}
+        selected{% endif %}>Bayerischer Wald</option>
+        <option value="BERCHTESGADEN" {% if selected_region == "BERCHTESGADEN" %}
+        selected{% endif %}>Berchtesgadener Land</option>
+        <option value="CHIEMGAU" {% if selected_region == "CHIEMGAU" %}
+        selected{% endif %}>Chiemgau</option>
+        <option value="FRANKEN" {% if selected_region == "FRANKEN" %}
+        selected{% endif %}>Franken</option>
+        <option value="FUENFSEELAND" {% if selected_region == "FUENFSEELAND" %}
+        selected{% endif %}>Fünfseenland</option>
+        <option value="OBERPFALZ" {% if selected_region == "OBERPFALZ" %}
+        selected{% endif %}>Oberpfälzer Wald</option>
+        <option value="TEGERNSEE" {% if selected_region == "TEGERNSEE" %}
+        selected{% endif %}>Tegernsee-Schliersee</option>
+        <option value="TOELZER_LAND" {% if selected_region == "TOELZER_LAND" %}
+        selected{% endif %}>Tölzer Land</option>
+        <option value="ZUGSPITZ" {% if selected_region == "ZUGSPITZ" %}
+        selected{% endif %}>Zugspitz-Region</option>
+
+
+    </select>
+</form>
+
+            <div class="categories">
+                <a href="?category=MOUNTAIN&region={{ selected_region }}&query={{ query }}#destinations" class="category-item">Berge 🏔️🥾</a>
+                <a href="?category=LAKE&region={{ selected_region }}&query={{ query }}#destinations" class="category-item">Seen 🌊</a>
+                <a href="?category=CASTLE&region={{ selected_region }}&query={{ query }}#destinations" class="category-item">Schlösser 🏰</a>
+                <a href="?category=CITY&region={{ selected_region }}&query={{ query }}#destinations" class="category-item">Städte 🏙️</a>
+                <a href="?category=WATERFALL&region={{ selected_region }}&query={{ query }}#destinations" class="category-item">Wasserfälle 💦</a>
+                <a href="?category=KLAMM&region={{ selected_region }}&query={{ query }}#destinations" class="category-item">Klämme 🦇🔦</a>
+                <a href="?category=&region={{ selected_region }}&query={{ query }}#destinations" class="category-item">Alle Kategorien</a>
+                <a href="/#destinations" class="category-item">Alle Filter zurücksetzen ↩︎</a>
+            </div>
+
+           
+            
+            
+                
+            
+            
+        </div>
+    </div>
+ 
+
+</header>
+
+<main class="container destination-section" id="destinations">
+    <h2 class="text-center fw-bold mb-5">Beliebte Ausflugsziele</h2>
+    <div class="row g-4">
+        {% for destination in destinations %}
+
+        <div class="col-md-6 col-lg-4">
+            <a href="/destinations/{{ destination.slug }}/" class="destination-link">
+                <div class="card destination-card shadow-sm h-100">
+                    {% if destination.image %}
+                        <img
+                            src="{{ destination.image.url }}"
+                            alt = "{{ destination.name }}"
+                            class = "card-img-top"
+                            style = "height:220px; object-fit:cover;"
+                        >
+                    {% endif %}
+                    <div class="card-body">
+                        <p class="category-label">Kategorie: {{ destination.get_category_display }}</p>
+                        <h3>{{ destination.name }}</h3>
+                        <p class="text-muted">{{ destination.get_region_display }}</p>
+                        <p class="destination-description">{{ destination.description }}</p>
+                        <span class="btn btn-outline-primary">Mehr erfahren</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        {% empty %}
+        <p class="text-center">Noch keine Ausflugsziele vorhanden.</p>
+        {% endfor %}
+
+    </div>
+</main>
+
+<footer class="text-center py-4 bg-dark text-white"> © 2026 Bayern Explorer </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

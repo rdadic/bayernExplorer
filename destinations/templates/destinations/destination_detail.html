@@ -1,0 +1,534 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ destination.name }} | Bayern Explorer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f5f7f4;
+            color: #29352d;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #456b50;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #244c38;
+        }
+
+        .destination-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .title-pin {
+            font-size: 34px;
+        }
+
+        .destination-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            background: #e4eee5;
+            color: #365d40;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tag-link {
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tag-link:hover {
+            background: #d1e3d3;
+            color: #244c38;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.045);
+            border: 1px solid #e9eee8;
+        }
+
+        .section-title {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #294b35;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #59645b;
+            margin: 0;
+        }
+        
+        .location-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #f3f6f2;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
+        }
+
+        .coordinate-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .coordinate-label {
+            color: #788579;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .coordinate-value {
+            font-size: 17px;
+            font-weight: 600;
+            color: #294b35;
+        }
+        
+        .coordinate-description {
+            font-size: 13px;
+            color: #788579;
+        }
+
+        .maps-link {
+            display: inline-block;
+            background: #294f38;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .maps-link:hover {
+            background: #3d704d;
+            color: white;
+        }
+
+        .location-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .coordinate {
+            background: #f1f5f0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #506253;
+            font-size: 14px;
+        }
+
+        #map {
+            height: 420px;
+            width: 100%;
+            border-radius: 13px;
+            overflow: hidden;
+            border: 1px solid #e1e8df;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .gallery-image:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+        }
+
+        .photo-caption {
+            color: #68756b;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .map-pin {
+            font-size: 34px;
+            line-height: 38px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .page-container {
+                padding: 25px 15px;
+            }
+
+            .destination-title {
+                font-size: 29px;
+            }
+
+            .detail-card {
+                padding: 20px;
+            }
+
+            #map {
+                height: 330px;
+            }
+
+            .gallery-image {
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="page-container">
+
+    <a href="/" class="back-link">← Zurück zur Homepage</a>
+
+   
+
+    <div class="destination-title">
+        <span class="title-pin">📍</span>
+        <span>{{ destination.name }}</span>
+    </div>
+
+    <div class="destination-tags">
+        <a href="/?region={{ destination.region }}#destinations" class="tag tag-link">
+        📍 {{ destination.get_region_display }}
+        </a>
+        <a href="/?category={{ destination.category }}#destinations" class="tag tag-link">
+        {{ destination.get_category_display }}
+        </a>
+    </div>
+
+
+    <section class="detail-card">
+        <h2 class="section-title">Über dieses Ausflugsziel</h2>
+
+        <p class="description">
+            {{ destination.description }}
+        </p>
+    </section>
+
+  
+
+    <section class="detail-card">
+
+        <h2 class="section-title">Standort</h2>
+
+        {% if destination.latitude != None and destination.longitude != None %}
+
+            <div class="location-bar">
+                <span id="coordinates" class="coordinate-value"></span>
+                
+                    <a
+                        id="google-maps-link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="maps-link">
+                    Google Maps öffnen 📌
+                    </a>
+            </div>
+
+            <div id="map"></div>
+
+        {% else %}
+
+            <p>Für dieses Ausflugsziel sind keine Koordinaten vorhanden.</p>
+
+        {% endif %}
+
+    </section>
+
+    
+
+    <section class="detail-card">
+
+        <h2 class="section-title">Fotogalerie</h2>
+
+        <div class="row g-4">
+
+            {% for photo in destination.images.all %}
+
+                <div class="col-md-4">
+
+                    <img
+                        src="{{ photo.image.url }}"
+                        class="gallery-image"
+                        alt="{{ photo.caption|default:destination.name }}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#galleryModal"
+                        onclick="showGalleryImage(this)"
+                    >
+
+                    {% if photo.caption %}
+                        <p class="photo-caption">{{ photo.caption }}</p>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p>Noch keine Galeriebilder vorhanden.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+
+<div class="modal fade" id="galleryModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+
+        <div class="modal-content bg-dark">
+
+            <div class="modal-header border-0">
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <div class="d-flex align-items-center justify-content-center gap-3">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-light"
+                        onclick="changeGalleryImage(-1)">
+                        &#10094;
+                    </button>
+
+                    <img
+                        id="galleryModalImage"
+                        src=""
+                        class="img-fluid rounded"
+                        style="max-height: 70vh; max-width: 85%;"
+                    >
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-light"
+                        onclick="changeGalleryImage(1)">
+                        &#10095;
+                    </button>
+
+                </div>
+
+                <p id="galleryCounter" class="text-white mt-3 mb-0"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Leaflet Karte -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+{% if destination.latitude != None and destination.longitude != None %}
+
+<script>
+
+    const latitude = {{ destination.latitude }};
+    const longitude = {{ destination.longitude }};
+
+    const map = L.map('map').setView([latitude, longitude], 13);
+
+    L.tileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution: '&copy; OpenStreetMap contributors'
+        }
+    ).addTo(map);
+
+    const redPin = L.divIcon({
+        className: '',
+        html: '<div class="map-pin">📍</div>',
+        iconSize: [34, 38],
+        iconAnchor: [17, 38],
+        popupAnchor: [0, -35]
+    });
+
+    L.marker([latitude, longitude], {
+        icon: redPin
+    })
+    .addTo(map)
+    .bindPopup('{{ destination.name|escapejs }}')
+    .openPopup();
+
+    function convertToDMS(value, isLatitude) {
+        const absolute = Math.abs(value);
+
+        const degrees = Math.floor(absolute);
+        const minutesFull = (absolute - degrees) * 60;
+        const minutes = Math.floor(minutesFull)
+        const seconds = Math.round((minutesFull - minutes) * 60);
+
+        const direction = isLatitude
+            ? (value >= 0 ? "N" : "S")
+            : (value >= 0 ? "E" : "W");
+        return `${degrees}° ${minutes}‘ ${seconds}" ${direction}`;
+    };
+        
+
+    const latDMS = convertToDMS(latitude, true);
+    const lonDMS = convertToDMS(longitude, false);
+
+    document.getElementById("coordinates").textContent = 
+        `${latDMS}, ${lonDMS}`;
+
+
+
+    document.getElementById("google-maps-link").href=
+        `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+</script>
+
+{% endif %}
+
+
+<!-- Galerie JavaScript -->
+
+<script>
+    document.addEventListener("keydown", function(event) {
+        const modal = document.getElementById("galleryModal");
+
+        if (!modal.classList.contains("show")) {
+            return;
+        }
+
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            changeGalleryImage(1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            changeGalleryImage(-1);
+        }
+
+        if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            const gallery = bootstrap.Modal.getInstance(modal);
+
+            if (gallery) {
+                gallery.hide()
+            }
+        }
+
+    }, true);
+
+    let currentImageIndex = 0;
+
+    function showGalleryImage(image) {
+
+        const images = document.querySelectorAll(".gallery-image");
+
+        currentImageIndex = Array.from(images).indexOf(image);
+
+        updateGallery();
+    }
+
+    function changeGalleryImage(direction) {
+
+        const images = document.querySelectorAll(".gallery-image");
+
+        currentImageIndex += direction;
+
+        if (currentImageIndex >= images.length) {
+            currentImageIndex = 0;
+        }
+
+        if (currentImageIndex < 0) {
+            currentImageIndex = images.length - 1;
+        }
+
+        updateGallery();
+    }
+
+    function updateGallery() {
+
+        const images = document.querySelectorAll(".gallery-image");
+
+        if (images.length === 0) return;
+
+        document.getElementById("galleryModalImage").src =
+            images[currentImageIndex].src;
+
+        document.getElementById("galleryCounter").textContent =
+            "Foto " + (currentImageIndex + 1) + "/" + images.length;
+    }
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+
+
